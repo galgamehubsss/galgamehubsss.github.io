@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galgame运行教程：PC汉化版乱码解决与安卓手机模拟器安装指南 | 樱色物语</title>
+  <meta name="description" content="手把手教你运行PC与手机端汉化Galgame：详解解压规范、Locale Emulator日区转区排障、安卓Kirikiroid2与Winlator模拟器配置及全CG存档导入方法。">
+  <meta name="keywords" content="galgame运行教程,galgame乱码解决,安卓玩galgame,吉里吉里2模拟器教程,Locale Emulator用法">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Galgame运行教程：PC防乱码与安卓模拟器攻略 - 樱色物语">
+  <meta property="og:description" content="解决汉化Galgame解压、弹窗乱码、黑屏缺解码器及手机端运行问题的一站式教程。">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "为什么打开汉化Galgame会提示找不到脚本或弹窗乱码？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "请检查游戏所在文件夹路径是否包含中文或特殊符号，建议改成纯英文短路径（如 D:\\Games\\Game01），并使用 Locale Emulator 选择 Run in Japanese 转区启动。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "播放OP片头动画时黑屏有声音怎么处理？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "这是Windows系统缺少老旧WMV或MPEG解码器所致，安装LAV Filters解码包或在游戏设置中跳过硬件加速即可正常播放。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="sakura-navbar sticky-top">
+    <div class="container py-2 d-flex flex-wrap align-items-center justify-content-between">
+      <a href="index.html" class="navbar-brand brand-mark fs-4 text-decoration-none">樱色物语</a>
+      <nav aria-label="主导航">
+        <ul class="nav nav-pills-custom gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">首页推荐</a></li>
+          <li class="nav-item"><a class="nav-link" href="top-list.html">神作排行榜</a></li>
+          <li class="nav-item"><a class="nav-link" href="genres.html">题材分类</a></li>
+          <li class="nav-item"><a class="nav-link active" href="play-guide.html">运行教程</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="subpage-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-2">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page">运行教程</li>
+        </ol>
+      </nav>
+      <h1 class="fw-bold mb-2" style="color: #261f46;">PC 与移动端 Galgame 运行环境与排障全攻略</h1>
+      <p class="text-secondary mb-0">花 3 分钟掌握解压规范、转区工具与安卓模拟器技巧，从此畅玩汉化视觉小说零报错。</p>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <article class="bg-white p-4 rounded-4 border mb-4" style="border-color: #f4dce6 !important;">
+          <h2 class="h4 fw-bold mb-3" style="color: #3b389c;">一、Windows 电脑端运行黄金三步法</h2>
+          <ol class="text-secondary d-grid gap-3">
+            <li>
+              <strong>使用专业解压工具：</strong>推荐采用 <strong>7-Zip</strong> 或 <strong>Bandizip / WinRAR 最新版</strong> 解压分卷压缩包（如 <code>.7z.001</code> 或 <code>.part1.rar</code>，只需右键解压第一个分卷即可自动合并）。切勿在压缩包内直接双击 <code>.exe</code> 运行。
+            </li>
+            <li>
+              <strong>保持纯英文短目录路径：</strong>不少日系游戏引擎（如吉里吉里、BGI、SiglusEngine）对含特殊字符或过长中文目录敏感。最佳实践是在磁盘根目录建立类似 <code>D:\Galgame\SenrenBanka\</code> 的纯英文路径，并确认启动带有“chs / 汉化”字样的主程序。
+            </li>
+            <li>
+              <strong>备好转区神器 Locale Emulator：</strong>若双击原版程序弹出日文乱码框，无需修改整个 Windows 系统语言。安装开源轻量的 <em>Locale Emulator</em> 后，右键点击游戏启动图标，选择 <strong>Run in Japanese</strong> 即可完美模拟日语环境并正常读取字库。
+            </li>
+          </ol>
+        </article>
+
+        <article class="bg-white p-4 rounded-4 border mb-4" style="border-color: #f4dce6 !important;">
+          <h2 class="h4 fw-bold mb-3" style="color: #c72963;">二、安卓手机与平板游玩方案对比</h2>
+          <p class="text-secondary">想躺在床上用手机或平板推剧情？目前主流有三种成熟途径：</p>
+          <ul class="text-secondary d-grid gap-2">
+            <li><strong>Kirikiroid2（吉里吉里2模拟器）：</strong>针对采用 krkr2 / krkrz 引擎的作品（如柚子社系列部分移植包），直接点击目录内的 <code>data.xp3</code> 即可原生高帧率运行，耗电极低。</li>
+            <li><strong>Winlator / Mobox 容器模拟器：</strong>适合骁龙处理器安卓设备，可在手机本地模拟 Windows 环境运行绝大多数 PC 免安装汉化 Galgame，兼容性极广。</li>
+            <li><strong>局域网串流（Moonlight / Steam Link）：</strong>家中有电脑的玩家最省心的方式。电脑后台开着游戏，手机或 iPad 连上 Wi-Fi 即可零延迟触屏点击对话，无需折腾任何手机端兼容补丁。</li>
+          </ul>
+        </article>
+
+        <article class="bg-white p-4 rounded-4 border" style="border-color: #f4dce6 !important;">
+          <h2 class="h4 fw-bold mb-3" style="color: #0e7490;">三、常见疑难杂症速查</h2>
+          <p class="text-secondary mb-2"><strong>1. OP 片头动画黑屏但有背景音乐：</strong>通常是因为系统缺少旧版 DirectShow 视频解码器，安装 <code>LAV Filters</code> 即可恢复正常动画播放，或按鼠标左键/ESC 跳过片头进入标题画面。</p>
+          <p class="text-secondary mb-2"><strong>2. 汉化补丁被杀毒软件误报拦截：</strong>部分老作品的汉化免 DVD 启动器因加壳易被 Windows Defender 误删导致找不到启动图标。解压前可在安全中心将专门存放游戏的文件夹添加至“排除项”。</p>
+          <p class="text-secondary mb-0"><strong>3. 存档保存在哪里？</strong>除游戏自带的 <code>savedata</code> 目录外，很多作品会将存档存放在 <code>C:\Users\你的用户名\Documents\</code>（我的文档）或 <code>AppData\Roaming\会社名</code> 下，重装系统前记得备份。</p>
+        </article>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="p-4 rounded-4 bg-white border sticky-lg-top" style="top: 85px; border-color: #f4dce6 !important;">
+          <h2 class="h5 fw-bold mb-3" style="color: #261f46;">新手推荐阅读顺序</h2>
+          <p class="small text-secondary">环境准备就绪后，不妨从以下零门槛高分作品开启你的第一段旅程：</p>
+          <ul class="small text-secondary d-grid gap-2 mb-4">
+            <li>《千恋＊万花》— 系统最友好的和风纯爱</li>
+            <li>《ATRI》— 10小时一气呵成的夏海感动</li>
+            <li>《Summer Pockets》— 盛夏离岛治愈群像</li>
+            <li>《命运石之门》— 悬疑科幻党封神之作</li>
+          </ul>
+          <a href="index.html#download-entry" class="btn btn-danger w-100 rounded-pill fw-semibold">返回首页获取资源入口</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container text-center small">
+      <p class="mb-2">
+        <a href="index.html">返回首页</a> · <a href="top-list.html">神作排行榜</a> · <a href="genres.html">题材分类</a> · <a href="play-guide.html">运行教程</a>
+      </p>
+      <p class="mb-0">© 樱色物语 Galgame 资讯指南站</p>
+    </div>
+  </footer>
+</body>
+</html>

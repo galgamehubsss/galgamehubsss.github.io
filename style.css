@@ -1,0 +1,197 @@
+:root {
+  --sakura-bg: #fff9fb;
+  --sakura-surface: #ffffff;
+  --sakura-primary: #e8437f;
+  --sakura-primary-dark: #c72963;
+  --sakura-indigo: #3b389c;
+  --sakura-text: #2a2438;
+  --sakura-muted: #6c6480;
+  --sakura-border: #f4dce6;
+}
+
+body {
+  background-color: var(--sakura-bg);
+  color: var(--sakura-text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.75;
+}
+
+.sakura-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sakura-border);
+}
+
+.brand-mark {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--sakura-indigo) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-pills-custom .nav-link {
+  color: var(--sakura-text);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  transition: all 0.2s ease;
+}
+
+.nav-pills-custom .nav-link:hover,
+.nav-pills-custom .nav-link.active {
+  background-color: #ffeaf2;
+  color: var(--sakura-primary);
+}
+
+.hero-banner {
+  background: radial-gradient(circle at 15% 20%, #ffe4ef 0%, #f3f0ff 52%, #fff9fb 100%);
+  border-bottom: 1px solid var(--sakura-border);
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 4rem;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--sakura-primary);
+  border: 1px solid #f7c6da;
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(232, 67, 127, 0.08);
+}
+
+.cta-download-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff4785 0%, #d92668 50%, #6c3ce9 100%);
+  color: #ffffff !important;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 1.05rem 2.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(232, 67, 127, 0.38), 0 0 0 5px rgba(255, 71, 133, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cta-download-btn:hover,
+.cta-download-btn:focus {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(232, 67, 127, 0.48), 0 0 0 7px rgba(255, 71, 133, 0.22);
+  color: #ffffff !important;
+}
+
+.vn-card {
+  background: var(--sakura-surface);
+  border: 1px solid var(--sakura-border);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.vn-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(59, 56, 156, 0.09);
+}
+
+.vn-cover {
+  width: 100%;
+  height: 185px;
+  display: block;
+}
+
+.score-pill {
+  background: linear-gradient(135deg, #3b389c, #6959d8);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.genre-badge {
+  background-color: #fff0f6;
+  color: var(--sakura-primary-dark);
+  border: 1px solid #fbd2e2;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.45rem;
+  margin-right: 0.35rem;
+  display: inline-block;
+}
+
+.section-heading {
+  font-weight: 800;
+  color: var(--sakura-indigo);
+  position: relative;
+  display: inline-block;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 55%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sakura-primary), transparent);
+  margin-top: 0.4rem;
+}
+
+.subpage-header {
+  background: linear-gradient(120deg, #ffeaf2 0%, #eef0ff 100%);
+  border-bottom: 1px solid var(--sakura-border);
+  padding: 3rem 0 2.5rem;
+}
+
+.faq-details {
+  background: #ffffff;
+  border: 1px solid var(--sakura-border);
+  border-radius: 0.85rem;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.faq-details summary {
+  font-weight: 700;
+  color: var(--sakura-indigo);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-details[open] summary {
+  color: var(--sakura-primary);
+  margin-bottom: 0.65rem;
+}
+
+.table-sakura th {
+  background-color: #f9eef3;
+  color: var(--sakura-indigo);
+  font-weight: 700;
+}
+
+.site-footer {
+  background-color: #231e34;
+  color: #cfc9e0;
+  padding: 3rem 0 2rem;
+  margin-top: 4rem;
+}
+
+.site-footer a {
+  color: #ff9ec2;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
